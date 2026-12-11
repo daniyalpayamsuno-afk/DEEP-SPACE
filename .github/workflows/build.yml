@@ -1,0 +1,27 @@
+name: Build DEEP SPACE
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - os: windows-2022
+            flags: -A x64
+            format: VST3
+          - os: macos-15
+            flags: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+            format: AU
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build ${{ matrix.flags }}
+      - run: cmake --build build --config Release --target DeepSpace_${{ matrix.format }} --parallel
+      - shell: bash
+        run: tar -czf DEEP-SPACE-${{ matrix.format }}.tar.gz -C build/DeepSpace_artefacts/Release/${{ matrix.format }} .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DEEP-SPACE-${{ matrix.format }}
+          path: DEEP-SPACE-*.tar.gz
+          if-no-files-found: error
