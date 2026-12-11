@@ -54,7 +54,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit 1
       - shell: bash
-        run: tar -czf DEEP-SPACE-${{ matrix.format }}.tar.gz -C build/DeepSpace_artefacts/Release/${{ matrix.format }} .
+        run: tar --exclude='*.exp' --exclude='*.lib' --exclude='*.pdb' -czf DEEP-SPACE-${{ matrix.format }}.tar.gz -C build/DeepSpace_artefacts/Release/${{ matrix.format }} .
       - uses: actions/upload-artifact@v4
         with:
           name: DEEP-SPACE-${{ matrix.format }}
