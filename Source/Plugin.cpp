@@ -192,7 +192,7 @@ class Editor final : public AudioProcessorEditor,private Timer {
  DeepSpace& proc;
  LongTailLook look;
  TooltipWindow tips{this,600};
- Image background=ImageFileFormat::loadFrom(BinaryData::long_tail_panel_png,BinaryData::long_tail_panel_pngSize);
+ Image background=ImageFileFormat::loadFrom(BinaryData::longtailpanel_png,BinaryData::longtailpanel_pngSize);
  std::array<Slider,Count> controls;
  std::array<std::unique_ptr<AudioProcessorValueTreeState::SliderAttachment>,Count> attach;
  TextButton freeze, bypass, previous{"<"}, next{">"}, preset, save{"SAVE"};
