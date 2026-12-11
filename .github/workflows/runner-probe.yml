@@ -1,0 +1,13 @@
+name: Runner probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [macos-15, macos-14, macos-15-intel, macos-13, macos-latest]
+    runs-on: ${{ matrix.label }}
+    steps:
+      - run: echo "ACQUIRED ${{ matrix.label }}"
