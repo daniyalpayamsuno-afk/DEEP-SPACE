@@ -60,3 +60,28 @@ jobs:
           name: DEEP-SPACE-${{ matrix.format }}
           path: DEEP-SPACE-*.tar.gz
           if-no-files-found: error
+  deliver:
+    if: github.event_name == 'workflow_dispatch'
+    needs: native
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: DEEP-SPACE-*
+          path: dist
+          merge-multiple: true
+      - shell: bash
+        run: |
+          ls -la dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --cached --quiet; then
+            echo "Artifacts already committed"
+          else
+            git commit -m "Add built plugin artifacts (VST3 Windows x64, AU macOS universal)"
+            git push
+          fi
