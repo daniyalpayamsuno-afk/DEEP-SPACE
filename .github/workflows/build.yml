@@ -5,19 +5,54 @@ permissions:
 jobs:
   native:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-2022
             flags: -A x64
             format: VST3
           - os: macos-15
-            flags: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+            flags: -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
             format: AU
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build ${{ matrix.flags }}
-      - run: cmake --build build --config Release --target DeepSpace_${{ matrix.format }} --parallel
+      - name: Configure
+        shell: bash
+        run: |
+          set -o pipefail
+          if cmake -S . -B build ${{ matrix.flags }} 2>&1 | tee configure.log; then
+            exit 0
+          fi
+          grep -Ein "error|fatal" configure.log | head -80 || true
+          grep -Ein "error|fatal" configure.log | head -10 | while IFS= read -r line; do
+            printf '::error title=Configure failure::%s\n' "${line//%/%%}"
+          done
+          {
+            echo "### Configure failure (${{ matrix.format }})"
+            echo '```'
+            tail -n 100 configure.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          if cmake --build build --config Release --target DeepSpace_${{ matrix.format }} --parallel 2>&1 | tee build.log; then
+            exit 0
+          fi
+          grep -Ein "error|undefined|unresolved|fatal" build.log | head -80 || true
+          grep -Ein "error C[0-9]+|error [A-Z]+[0-9]+|error:|undefined reference|unresolved external|fatal error|LNK[0-9]+|MSB[0-9]+" build.log | head -10 | while IFS= read -r line; do
+            printf '::error title=Build failure::%s\n' "${line//%/%%}"
+          done
+          {
+            echo "### Build failure (${{ matrix.format }})"
+            echo '```'
+            tail -n 150 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - shell: bash
         run: tar -czf DEEP-SPACE-${{ matrix.format }}.tar.gz -C build/DeepSpace_artefacts/Release/${{ matrix.format }} .
       - uses: actions/upload-artifact@v4
