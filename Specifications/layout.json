@@ -1,0 +1,403 @@
+{
+  "canvas": [
+    768,
+    480
+  ],
+  "editor": {
+    "min": [
+      640,
+      400
+    ],
+    "default": [
+      960,
+      600
+    ],
+    "max": [
+      1600,
+      1000
+    ]
+  },
+  "background": "Assets/long-tail-panel.png",
+  "components": [
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "role": "rotary",
+      "rect": [
+        17,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        44,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        13,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        13,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "early_late",
+      "label": "EARLY/LATE",
+      "role": "rotary",
+      "rect": [
+        81,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        108,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        77,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        77,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "role": "rotary",
+      "rect": [
+        145,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        172,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        141,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        141,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "modulation",
+      "label": "MODULATION",
+      "role": "rotary",
+      "rect": [
+        209,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        236,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        205,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        205,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "pre_delay",
+      "label": "PRE-DELAY",
+      "role": "rotary",
+      "rect": [
+        273,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        300,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        269,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        269,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "damping",
+      "label": "DAMPING",
+      "role": "rotary",
+      "rect": [
+        337,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        364,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        333,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        333,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "width",
+      "label": "WIDTH",
+      "role": "rotary",
+      "rect": [
+        401,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        428,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        397,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        397,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "distance",
+      "label": "DISTANCE",
+      "role": "rotary",
+      "rect": [
+        465,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        492,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        461,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        461,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "role": "toggle",
+      "rect": [
+        529,
+        331,
+        54,
+        23
+      ],
+      "pivot": null,
+      "angle": null,
+      "labelRect": [
+        525,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        525,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "role": "rotary",
+      "rect": [
+        593,
+        310,
+        54,
+        57
+      ],
+      "pivot": [
+        620,
+        338.5
+      ],
+      "angle": [
+        225,
+        495
+      ],
+      "labelRect": [
+        589,
+        290,
+        64,
+        17
+      ],
+      "valueRect": [
+        589,
+        371,
+        64,
+        17
+      ]
+    },
+    {
+      "id": "size",
+      "role": "vertical fader",
+      "rect": [
+        681,
+        101,
+        44,
+        284
+      ],
+      "direction": "up increases Size",
+      "readout": [
+        660,
+        49,
+        101,
+        42
+      ]
+    },
+    {
+      "id": "preset",
+      "rect": [
+        82,
+        421,
+        282,
+        29
+      ],
+      "role": "button"
+    },
+    {
+      "id": "previous",
+      "rect": [
+        380,
+        421,
+        39,
+        29
+      ],
+      "role": "button"
+    },
+    {
+      "id": "next",
+      "rect": [
+        425,
+        421,
+        39,
+        29
+      ],
+      "role": "button"
+    },
+    {
+      "id": "save",
+      "rect": [
+        472,
+        421,
+        68,
+        29
+      ],
+      "role": "button"
+    },
+    {
+      "id": "bypass",
+      "rect": [
+        586,
+        421,
+        150,
+        29
+      ],
+      "role": "button"
+    }
+  ],
+  "display": {
+    "area": [
+      13,
+      204,
+      643,
+      66
+    ],
+    "interactive": false
+  }
+}

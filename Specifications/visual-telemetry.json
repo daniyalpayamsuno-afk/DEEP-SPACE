@@ -1,0 +1,9 @@
+{
+  "early": "setting model",
+  "decay": "setting model at six second plot extent",
+  "correlation": "measured block wet cross correlation, minus one to plus one",
+  "lowBand": "measured 120 Hz low-passed wet RMS, shown in dBFS",
+  "refreshHz": 30,
+  "crossThread": "atomics",
+  "silence": "IDLE"
+}

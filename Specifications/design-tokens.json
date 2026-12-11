@@ -1,0 +1,9 @@
+{
+  "field": "#10132c",
+  "ink": "#eef0ff",
+  "steel": "#7280ae",
+  "meter": "#b6c8ff",
+  "scale": "fixed 1.6:1",
+  "light": "fixed native gradient",
+  "type": "platform sans"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "Assets/long-tail-panel.png",
+    "pixelSize": [
+      1586,
+      992
+    ],
+    "logicalSize": [
+      768,
+      480
+    ],
+    "sizeBytes": 2010320,
+    "sha256": "6dc045990e1ca162cf44f98c3b2c9dc4eff98f05ff1c763de5e1c81a0b9547e1",
+    "role": "Independent runtime artwork",
+    "dynamicParts": "Native JUCE, Source/Plugin.cpp"
+  },
+  {
+    "path": "Artwork/Approved-Reference.png",
+    "pixelSize": [
+      1585,
+      992
+    ],
+    "logicalSize": [
+      768,
+      480
+    ],
+    "sizeBytes": 2041641,
+    "sha256": "d5bc0005eb55ee67a4a51b2b91924e117805dee953d044d48edbef4eb7a9c237",
+    "role": "Approved reference",
+    "dynamicParts": "Native JUCE, Source/Plugin.cpp"
+  }
+]

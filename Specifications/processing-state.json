@@ -1,0 +1,14 @@
+{
+  "stateTreeType": "DeepSpaceState",
+  "version": 1,
+  "parameterVersion": 1,
+  "factoryPresets": 50,
+  "userExtension": ".deepspace",
+  "latencySamples": 0,
+  "nominalTailSeconds": 32,
+  "freezeTailEstimate": 120,
+  "layouts": [
+    "mono",
+    "stereo"
+  ]
+}
